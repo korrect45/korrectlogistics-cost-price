@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Korrect Logistics - Shipping Cost Calculator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="fedex.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo" id="logoBtn">
+                <div class="logo-img">
+                   <img src="logo1.png" alt="Korrect Logistics Logo" style="width:70px; height:70px;">
+                </div>
+                <h1>Korrect Logistics</h1>
+            </div>
+             <a href="index.html" class="go-back-link">Go Back to Homepage</a>
+            <div class="zone-selector">
+                <h3>Select Shipping Zone</h3>
+                <div class="zone-buttons">
+                    <button class="zone-btn active" data-zone="zone1">
+                        <span>Zone 1 Africa/UK</span>
+                        <i class="fas fa-globe-africa"></i>
+                    </button>
+                    <button class="zone-btn" data-zone="zone2">
+                        <span>Zone 2 North America</span>
+                        <i class="fas fa-globe-americas"></i>
+                    </button>
+                    <button class="zone-btn" data-zone="zone3">
+                        <span>Zone 3 Europe/East-A</span>
+                        <i class="fas fa-globe-europe"></i>
+                    </button>
+                    <button class="zone-btn" data-zone="zone4">
+                        <span>Zone 4 Asia/Oceania</span>
+                        <i class="fas fa-globe-asia"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="info-box">
+                <h4><i class="fas fa-info-circle"></i> Shipping Information</h4>
+                <p>Fixed prices for 1-30kg. For weights above 30kg, enter custom pricing. All prices are in local currency.</p>
+                <p><strong>Insurance:</strong> 1% of shipping cost</p>
+                <p><strong>Fuel Surcharge:</strong> 10% of subtotal</p>
+                <p><strong>VAT:</strong> 7.5% of subtotal (auto-calculated)</p>
+                <p><strong>Packaging:</strong> Added after all calculations</p>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="header">
+                <h2>Shipping Cost Calculator</h2>
+                <button class="export-btn" id="exportBtn">
+                    <i class="fas fa-file-export"></i> Export Shipping Details
+                </button>
+            </div>
+            
+            <!-- Sender and Receiver Forms -->
+            <div class="form-container">
+                <!-- Sender Form -->
+                <section class="form-section">
+                    <div class="form-title">
+                        <i class="fas fa-user-circle"></i>
+                        <h3>Sender Information</h3>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="senderName">Full Name</label>
+                            <input type="text" id="senderName" placeholder="Enter sender's full name">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="senderEmail">Email Address</label>
+                            <input type="email" id="senderEmail" placeholder="sender@korrect.com">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="senderPhone">Phone Number</label>
+                            <input type="tel" id="senderPhone" placeholder="+234818678526">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="senderLocation">Location</label>
+                            <input type="text" id="senderLocation" placeholder="City, Country">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label for="senderAddress">Full Address</label>
+                        <input type="text" id="senderAddress" placeholder="Street address, apartment, suite, etc.">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="senderZipCode">Zip Code</label>
+                            <input type="text" id="senderZipCode" placeholder="12345">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="deliveryDateTime">Delivery Date & Time</label>
+                            <input type="datetime-local" id="deliveryDateTime">
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Receiver Form -->
+                <section class="form-section">
+                    <div class="form-title">
+                        <i class="fas fa-user-tag"></i>
+                        <h3>Receiver Information</h3>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="receiverName">Full Name</label>
+                            <input type="text" id="receiverName" placeholder="Enter receiver's full name">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="receiverEmail">Email Address</label>
+                            <input type="email" id="receiverEmail" placeholder="receiver@korrect.com">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="receiverPhone">Phone Number</label>
+                            <input type="tel" id="receiverPhone" placeholder="+234818678526">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="receiverLocation">Location</label>
+                            <input type="text" id="receiverLocation" placeholder="City, Country">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label for="receiverAddress">Full Address</label>
+                        <input type="text" id="receiverAddress" placeholder="Street address, apartment, suite, etc.">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="receiverZipCode">Zip Code</label>
+                            <input type="text" id="receiverZipCode" placeholder="12345">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="pickupDateTime">Pickup Date & Time</label>
+                            <input type="datetime-local" id="pickupDateTime">
+                        </div>
+                    </div>
+                    
+                    <!-- Served By Field -->
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label for="servedBy"><i class="fas fa-user-tie"></i> Served By</label>
+                            <input type="text" id="servedBy" placeholder="Enter server's name">
+                        </div>
+                         <div class="form-row">
+                        <div class="form-group full-width">
+                            <label for="servedBy"><i class="fas fa-wallet"></i>Declared Value</label>
+                            <input type="text" id="declaredValue" placeholder="0">
+                        </div>
+                    </div>
+                </section>
+            </div>
+            
+            <!-- Shipping Details -->
+            <section class="shipping-details">
+                <div class="form-title">
+                    <i class="fas fa-box-open"></i>
+                    <h3>Shipping Details</h3>
+                </div>
+                
+                <div class="details-row">
+                    <div class="form-group">
+                        <label for="destinationCountry">Destination Country</label>
+                        <select id="destinationCountry">
+                            <option value="">Select a country</option>
+                            <!-- Countries will be populated based on zone selection -->
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="weight">Weight (1-30kg)</label>
+                        <select id="weight">
+                            <option value="">Select weight</option>
+                            <!-- Weight options 1-30kg will be populated -->
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="paymentMethod">Payment Method</label>
+                        <select id="paymentMethod">
+                            <option value="cash">Cash</option>
+                            <option value="bank">Bank Transfer</option>
+                            <option value="credit_card">Credit Card</option>
+                            <option value="crypto">Cryptocurrency</option>
+                            <option value="mobile_money">Mobile Money</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Custom Weight Section -->
+                <div class="custom-weight-section">
+                    <h4><i class="fas fa-edit"></i> Custom Weight (31-100kg)</h4>
+                    <div class="details-row">
+                        <div class="form-group">
+                            <label for="customWeight">Weight (kg)</label>
+                            <input type="number" id="customWeight" placeholder="Enter weight (31-100kg)" min="31" max="100" step="0.1">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="customPrice">Shipping Cost</label>
+                            <input type="number" id="customPrice" placeholder="Enter shipping cost" min="0" step="0.01">
+                        </div>
+                    </div>
+                    <p><small><i class="fas fa-lightbulb"></i> Enter both weight and shipping cost for custom weight shipping</small></p>
+                </div>
+                
+                <!-- Fees Section -->
+                <div class="fees-section">
+                    <h4><i class="fas fa-money-bill-wave"></i> Additional Fees</h4>
+                    <div class="details-row">
+                        <div class="form-group">
+                            <label for="packages">Number of Packages</label>
+                            <input type="number" id="packages" value="1" min="1" step="1">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="bubbleWrapFee"><i class="fas fa-layer-group"></i> Bubble Wrap Fee</label>
+                            <input type="number" id="bubbleWrapFee" value="0" min="0" step="100" placeholder="Enter bubble wrap fee">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="vacuumBagsFee"><i class="fas fa-suitcase-rolling"></i> Vacuum Bags Fee</label>
+                            <input type="number" id="vacuumBagsFee" value="0" min="0" step="100" placeholder="Enter vacuum bags fee">
+                        </div>
+                    </div>
+                    
+                    <div class="details-row">
+                        <div class="form-group">
+                            <label for="packagingFeePerKg">Packaging Fee per kg</label>
+                            <input type="number" id="packagingFeePerKg" value="5000" min="0" step="100">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="vatValue">Value Added Tax (VAT) - 7.5% auto</label>
+                            <input type="number" id="vatValue" value="0" min="0" step="0.01" placeholder="Auto calculated" readonly>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="fuelSurcharge">Fuel Surcharge</label>
+                            <input type="number" id="fuelSurcharge" value="0" min="0" step="0.01" placeholder="10% of subtotal" readonly>
+                        </div>
+                    </div>
+                    <p><small><i class="fas fa-lightbulb"></i> Fuel surcharge is automatically calculated as 10% of subtotal</small></p>
+                </div>
+            </section>
+            
+            <!-- Calculation Table -->
+            <div class="form-title">
+                <i class="fas fa-calculator"></i>
+                <h3>Cost Breakdown</h3>
+            </div>
+            
+            <table class="calculation-table">
+                <thead>
+                    <tr>
+                        <th>Description</th>
+                        <th>Rate</th>
+                        <th>Quantity/Value</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Shipping Cost</td>
+                        <td id="shippingRate">-</td>
+                        <td id="shippingWeight">-</td>
+                        <td id="shippingCost">0.00</td>
+                    </tr>
+                    <tr>
+                        <td>Insurance (1% of shipping cost)</td>
+                        <td>1%</td>
+                        <td id="insuranceValue">-</td>
+                        <td id="insuranceCost">0.00</td>
+                    </tr>
+                    <tr>
+                        <td>Subtotal (Shipping + Insurance)</td>
+                        <td colspan="2"></td>
+                        <td id="subtotal">0.00</td>
+                    </tr>
+                    <tr>
+                        <td>Fuel Surcharge (10% of subtotal)</td>
+                        <td>10%</td>
+                        <td id="fuelSurchargeBase">-</td>
+                        <td id="fuelSurchargeCost">0.00</td>
+                    </tr>
+                    <tr>
+                        <td>Bubble Wrap Fee</td>
+                        <td>Custom</td>
+                        <td>-</td>
+                        <td id="bubbleWrapCost">0.00</td>
+                    </tr>
+                    <tr>
+                        <td>Vacuum Bags Fee</td>
+                        <td>Custom</td>
+                        <td>-</td>
+                        <td id="vacuumBagsCost">0.00</td>
+                    </tr>
+                    <tr>
+                        <td>Value Added Tax (VAT)</td>
+                        <td>7.5% of subtotal</td>
+                        <td>-</td>
+                        <td id="vatCost">0.00</td>
+                    </tr>
+                    <tr>
+                        <td>Packaging Fee</td>
+                        <td id="packagingRate">5000 per kg</td>
+                        <td id="packagingWeight">-</td>
+                        <td id="packagingCost">0.00</td>
+                    </tr>
+                    <tr class="total-row">
+                        <td>Total Shipping Cost</td>
+                        <td colspan="2"></td>
+                        <td id="totalCost">0.00</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div><a href="index.html" class="go-back-link">Go Back to Homepage</a></div>
+             
+            
+            <div class="footer">
+                <p>Korrect Logistics &copy; 2025 | Shipping Cost Rate v2.4 | Developed by Abraham osahon All rghts reserve</p>
+            </div>
+        </main>
+    </div>
+    <script src="fedex.js"></script>
+</body>
+</html>

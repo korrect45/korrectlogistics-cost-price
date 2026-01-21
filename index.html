@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KorrectLogistics - Logistics Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">
+            <img src="logo1.png" alt="Korrect Logistics Logo">
+            <span>KorrectLogistics</span>
+        </div>
+        
+        <div class="mobile-toggle" id="mobileToggle">
+            <i class="fas fa-bars"></i>
+        </div>
+        
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#" class="active" data-section="home">Home</a></li>
+            <li><a href="#" data-section="about">About</a></li>
+            <li><a href="fedex.html" target="_blank">FedEx</a></li>
+            <li><a href="dhl.html" target="_blank">DHL</a></li>
+            <li><a href="korrect.html" target="_blank">Korrect</a></li>
+            <li><a href="korrect.html" target="_blank" class="external-link">Visit Partner</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <h2 class="sidebar-title"><i class="fas fa-tachometer-alt"></i> Quick Links</h2>
+            
+            <ul class="sidebar-menu">
+                <li><a href="#" data-section="home" class="active"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#" data-section="about"><i class="fas fa-info-circle"></i> About</a></li>
+                <li><a href="fedex.html" target="_blank"><i class="fas fa-box"></i> FedEx Services</a></li>
+                <li><a href="dhl.html" target="_blank"><i class="fas fa-globe"></i> DHL Express</a></li>
+                <li><a href="korrect.html" target="_blank"><i class="fas fa-shipping-fast"></i> Korrect Network</a></li>
+            </ul>
+        </aside>
+
+        <!-- Dashboard Content -->
+        <main class="dashboard-content">
+            <!-- Hero Section -->
+            <section class="hero-section" id="home-section">
+                <h1>Unified Logistics Management</h1>
+                <p>KorrectLogistics provides seamless integration with leading logistics providers. Access FedEx, DHL, and our Korrect network services through our unified dashboard.</p>
+                <a href="korrect.html" class="hero-btn">Get Started <i class="fas fa-arrow-right"></i></a>
+            </section>
+
+            <!-- Stats Section -->
+            <div class="stats-section">
+                <div class="stat-card">
+                    <div class="stat-icon shipments">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>2500000</h3>
+                        <p>Active Shipments</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon delivered">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>2400700</h3>
+                        <p>Successfully Delivered</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon pending">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>94%</h3>
+                        <p>On-Time Delivery Rate</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon revenue">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>55000+</h3>
+                        <p>Satisfied Clients</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Partner Links Section -->
+            <section class="partner-links-section">
+                <h2 class="partner-links-title"><i class="fas fa-external-link-alt"></i> Partner Services</h2>
+                <div class="partner-grid">
+                    <div class="partner-card fedex">
+                        <h3>FedEx Services</h3>
+                        <p>Global shipping solutions with reliable express delivery, ground shipping, and freight services for businesses of all sizes.</p>
+                        <a href="fedex.html" target="_blank" class="partner-btn">Access FedEx <i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                    <div class="partner-card dhl">
+                        <h3>DHL Express</h3>
+                        <p>International shipping expertise with worldwide coverage, specialized industry solutions, and time-definite express delivery.</p>
+                        <a href="dhl.html" target="_blank" class="partner-btn">Access DHL <i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                    <div class="partner-card korrect">
+                        <h3>Korrect Network</h3>
+                        <p>Our proprietary logistics network offering last-mile delivery, smart warehousing, and regional distribution services.</p>
+                        <a href="korrect.html" target="_blank" class="partner-btn">Access Korrect <i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Section -->
+            <section class="about-section" id="about-section">
+                <h2 class="partner-links-title"><i class="fas fa-info-circle"></i> About KorrectLogistics</h2>
+                <p>KorrectLogistics is a comprehensive logistics management platform that integrates multiple shipping providers into a single, easy-to-use interface. We simplify logistics operations by providing access to FedEx, DHL, and our proprietary Korrect network through one unified dashboard.</p>
+                
+                <div class="about-content">
+                    <div class="about-card">
+                        <h3><i class="fas fa-bullseye"></i> Our Vision</h3>
+                        <p>To revolutionize logistics management by creating a seamless interface that connects businesses with the world's leading shipping providers, making logistics simple, efficient, and reliable.</p>
+                    </div>
+                    <div class="about-card">
+                        <h3><i class="fas fa-handshake"></i> Partnerships</h3>
+                        <p>We've established strong partnerships with FedEx, DHL, and other logistics leaders to provide our clients with comprehensive shipping solutions tailored to their specific needs.</p>
+                    </div>
+                    <div class="about-card">
+                        <h3><i class="fas fa-chart-line"></i> Business Value</h3>
+                        <p>By consolidating multiple shipping providers into one platform, we help businesses reduce operational complexity, improve efficiency, and gain better visibility across their entire supply chain.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Korrect Logistics &copy; 2025 | Designed by Abraham Osahon v2.3. All rights reserved.</p>
+        <p>Unified logistics dashboard for FedEx, DHL, and KORRECT services.</p>
+    </footer>
+
+    <script src="home.js"></script>
+</body>
+</html>

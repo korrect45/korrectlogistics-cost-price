@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Korrect Logistics - Shipment Calculator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="korrect.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-container">
+                    <div class="logo">
+                       <img src="logo1.png" alt="Korrect Logistics Logo">
+                    </div>
+                    <a href="index.html" class="go-back-link">Go Back to Homepage</a>
+                    <div>
+                        <h1 class="company-name">KORRECT LOGISTICS</h1>
+                        <p class="tagline">Global Shipping & Logistics Solutions</p>
+                    </div>
+                </div>
+                <div class="contact-info">
+                    <p><i class="fas fa-phone-alt"></i> +234 812 782 4082</p>
+                    <p><i class="fas fa-envelope"></i> info@korrectlogistics.com</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <h2 class="main-title">Shipment Cost Calculator</h2>
+        
+        <div class="calculator-container">
+            <div class="responsive-table">
+                <table class="shipment-table">
+                    <thead>
+                        <tr>
+                            <th>Item Description</th>
+                            <th>Country</th>
+                            <th>Unit</th>
+                            <th>Unit Price (₦)</th>
+                            <th>Quantity</th>
+                            <th>Total Value (₦)</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="shipmentItems">
+                        <!-- Items will be added here dynamically -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="container">
+                <button id="addItemBtn" class="btn btn-add">
+                    <i class="fas fa-plus-circle"></i> Add New Item
+                </button>
+            </div>
+        </div>
+
+        <div class="additional-fees">
+            <div class="fee-card">
+                <h3 class="fee-title"><i class="fas fa-shield-alt"></i> Insurance Fee</h3>
+                <div class="form-group">
+                    <label class="form-label">Insurance Percentage (%)</label>
+                    <input type="number" id="insurancePercentage" class="form-control" value="2.5" min="0" max="100" step="0.1">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Insurance Fee (₦)</label>
+                    <input type="text" id="insuranceFee" class="form-control" readonly>
+                </div>
+                <p class="info-text">Insurance is calculated as a percentage of the total shipment value.</p>
+            </div>
+
+            <div class="fee-card">
+                <h3 class="fee-title"><i class="fas fa-box-open"></i> Packaging Fee</h3>
+                <div class="form-group">
+                    <label class="form-label">Package Type</label>
+                    <select id="packageType" class="form-control">
+                        <option value="standard">Standard Packaging</option>
+                        <option value="fragile">Fragile Items Packaging</option>
+                        <option value="waterproof">Waterproof Packaging</option>
+                        <option value="custom">Custom Packaging</option>
+                    </select>
+                </div>
+               
+                <div class="form-group">
+                    <label class="form-label">Unit Price (₦)</label>
+                    <input type="number" id="packageUnitPrice" class="form-control" value="1500" min="0" step="50">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Number of Packages</label>
+                    <input type="number" id="packageCount" class="form-control" value="1" min="1" step="1">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Bubble Wrap Fee (₦)</label>
+                    <input type="number" id="bubbleWrapFee" class="form-control" value="0" min="0" step="0.01" placeholder="0.00">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Vacuum Bags Fee (₦)</label>
+                    <input type="number" id="vacuumBagsFee" class="form-control" value="0" min="0" step="0.01" placeholder="0.00">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Total Packaging Fee (₦)</label>
+                    <input type="text" id="totalPackageFee" class="form-control" readonly>
+                </div>
+            </div>
+            
+            <div class="fee-card">
+                <h3 class="fee-title"><i class="fas fa-percentage"></i> Value Added Tax (VAT)</h3>
+                <div class="form-group">
+                    <label class="form-label">VAT Amount (₦) - 7.5% auto</label>
+                    <input type="number" id="vatAmount" class="form-control" value="0" min="0" step="100" readonly>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">VAT Description</label>
+                    <input type="text" id="vatDescription" class="form-control" value="Standard VAT" placeholder="Enter VAT description">
+                </div>
+                <p class="info-text">Enter the exact VAT amount (not percentage) to be added to the total.</p>
+            </div>
+        </div>
+
+        <div class="totals-section">
+            <h3 class="fee-title"><i class="fas fa-calculator"></i> Total Calculation</h3>
+            <div class="totals-grid">
+                <div>
+                    <div class="total-item">
+                        <span class="total-label">Subtotal (Items):</span>
+                        <span class="total-value" id="subtotalValue">₦0.00</span>
+                    </div>
+                    <div class="total-item">
+                        <span class="total-label">Insurance Fee:</span>
+                        <span class="total-value" id="insuranceTotal">₦0.00</span>
+                    </div>
+                    <div class="total-item">
+                        <span class="total-label">Fuel Surcharge:</span>
+                        <span class="total-value" id="fuelSurchargeTotal">₦0.00</span>
+                    </div>
+                    <div class="total-item">
+                        <span class="total-label">Bubble Wrap Fee:</span>
+                        <span class="total-value" id="bubbleTotal">₦0.00</span>
+                    </div>
+                </div>
+                <div>
+                    <div class="total-item">
+                        <span class="total-label">Packaging Fee:</span>
+                        <span class="total-value" id="packagingTotal">₦0.00</span>
+                    </div>
+                    <div class="total-item">
+                        <span class="total-label">Value Added Tax (VAT):</span>
+                        <span class="total-value" id="vatTotal">₦0.00</span>
+                    </div>
+                    <div class="total-item">
+                        <span class="total-label">Vacuum Bags Fee:</span>
+                        <span class="total-value" id="vacuumTotal">₦0.00</span>
+                    </div>
+                </div>
+            </div>
+            <div class="grand-total">
+                <div class="total-item">
+                    <span class="total-label">Grand Total:</span>
+                    <span class="total-value" id="grandTotal">₦0.00</span>
+                </div>
+            </div>
+            
+            <div class="buttons-container">
+                <button id="resetBtn" class="btn">Reset Calculator</button>
+                <button id="exportBtn" class="btn btn-primary">Export Quote</button>
+            </div>
+        </div>
+    </main>
+
+<a href="index.html" class="go-back-link">Go Back to Homepage</a>
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">KORRECT LOGISTICS</div>
+                <p>Global logistics and shipping solutions with over 100 countries served.</p>
+                <p>Korrect Logistics &copy; 2025 | Designed by Abraham Osahon | Shipping Cost Calculator v2.3| All rights reserved</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="korrect.js"></script>
+</body>
+</html>
